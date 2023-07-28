@@ -1,2 +1,1 @@
-# distributed-systems
-Distributed Systems S2 2023
+# Assignment 1 - Intro Java RMI

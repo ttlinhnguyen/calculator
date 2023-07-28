@@ -1,16 +1,20 @@
 # Assignment 1 - Intro Java RMI
-## 1. Compile files and start RMIRegistry
+## Quick install
+Run this command on the terminal:
+```
+make all
+```
+This should run a server and creates some testing clients.
+## Installing in details
 Run this command on the terminal:
 ```
 make build
 ```
-## 2. Run a server
-Run this command on the terminal:
+This should compile all the files. Now, run the server:
 ```
 make server
 ```
-## 3. Run clients
-Open a new terminal and run this command on the terminal:
+Then, open a new terminal and create a client following this command:
 ```
 java CalculatorClient <number of values> <value1 value2 ...> <operator>
 

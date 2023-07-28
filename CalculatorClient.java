@@ -1,7 +1,8 @@
 import java.util.ArrayList;
-import java.rmi.registry.Registry;
 import java.rmi.RemoteException;
-import java.rmi.registry.LocateRegistry;
+// import java.rmi.registry.Registry;
+// import java.rmi.registry.LocateRegistry;
+import java.rmi.Naming;
 
 public class CalculatorClient {
     private CalculatorClient() throws RemoteException {}
@@ -27,9 +28,10 @@ public class CalculatorClient {
         // Runs calculator
         try {
             // get stub via registry
-            Registry registry = LocateRegistry.getRegistry("127.0.0.1");
-            Calculator stub = (Calculator) registry.lookup("calculator");
-            
+            // Registry registry = LocateRegistry.getRegistry("127.0.0.1");
+            // Calculator stub = (Calculator) registry.lookup("calculator");
+            Calculator stub = (Calculator) Naming.lookup("calculator");
+
             // pushes values into calculator
             for (int i=0; i<vals.size(); i++) {
                 stub.pushValue(vals.get(i));

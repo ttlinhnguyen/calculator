@@ -1,7 +1,5 @@
 import java.util.ArrayList;
 import java.rmi.RemoteException;
-// import java.rmi.registry.Registry;
-// import java.rmi.registry.LocateRegistry;
 import java.rmi.Naming;
 
 public class CalculatorClient {
@@ -11,7 +9,6 @@ public class CalculatorClient {
      * Returns: print out the result of the operation
      */
     public static void main(String[] args) {
-        // String host;
         String op;
         ArrayList<Integer> vals = new ArrayList<>();
         // Input processing
@@ -28,10 +25,8 @@ public class CalculatorClient {
         // Runs calculator
         try {
             // get stub via registry
-            // Registry registry = LocateRegistry.getRegistry("127.0.0.1");
-            // Calculator stub = (Calculator) registry.lookup("calculator");
             Calculator stub = (Calculator) Naming.lookup("calculator");
-
+            
             // pushes values into calculator
             for (int i=0; i<vals.size(); i++) {
                 stub.pushValue(vals.get(i));
@@ -40,7 +35,7 @@ public class CalculatorClient {
             stub.pushOperation(op);
             // gets & prints result
             if (!stub.isEmpty()) {
-                int res = stub.pop();
+                int res = stub.delayPop(100);
                 System.out.println(res);
             }
         } catch (Exception e) {

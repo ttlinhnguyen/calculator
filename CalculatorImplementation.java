@@ -10,7 +10,7 @@ public class CalculatorImplementation implements Calculator {
      * Parameters: val
      * Returns: none
     */
-    public void pushValue(int val) {
+    public void pushValue(int val) throws RemoteException {
         stack.push(val);
     }
     
@@ -19,7 +19,7 @@ public class CalculatorImplementation implements Calculator {
      * Parameters: operator from one of these: "min", "max", "gcd", and "lcm"
      * Returns: none 
      */
-    public void pushOperation(String operator) {
+    public void pushOperation(String operator) throws RemoteException {
         if (isEmpty()) return;
 
         int res = pop();
@@ -71,7 +71,7 @@ public class CalculatorImplementation implements Calculator {
      * Parameters: none
      * Returns: the topmost value of the stack
      */
-    public int pop() {
+    public int pop() throws RemoteException {
         return stack.pop();
     }
     
@@ -80,7 +80,7 @@ public class CalculatorImplementation implements Calculator {
      * Parameters: none
      * Returns: a boolean of whether the stack is empty or not
      */
-    public boolean isEmpty() {
+    public boolean isEmpty() throws RemoteException {
         return stack.empty();
     }
     
@@ -89,7 +89,7 @@ public class CalculatorImplementation implements Calculator {
      * Parameters: milliseconds to wait
      * Returns: the topmost value of the stack
      */
-    public int delayPop(int millis) {
+    public int delayPop(int millis) throws RemoteException {
         try {
             Thread.sleep(millis);
         } catch (InterruptedException e) {

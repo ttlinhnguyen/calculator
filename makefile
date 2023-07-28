@@ -6,6 +6,7 @@ build:
 
 server:
 	java CalculatorServer &
+	sleep 1
 
 clients:
 	java CalculatorClient 2 4 6 min

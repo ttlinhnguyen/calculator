@@ -1,4 +1,4 @@
-all: build server test testMultiple
+all: build server testSingle testMultiple
 
 build:
 	javac *.java

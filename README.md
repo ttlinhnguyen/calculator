@@ -12,7 +12,7 @@ make test           // run test cases for a single client
 make testMultiple   // run test cases for multiple clients
 ```
 ## II. Command for testing
-The 'make test' and 'make testMultiple', which interacts with Test.java, runs the following command:
+The 'make testSingle' and 'make testMultiple', which interacts with Test.java, runs the following command:
 ```
 java Test path_to_testing_file
 ```

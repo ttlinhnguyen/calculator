@@ -1,5 +1,6 @@
 import java.rmi.RemoteException;
-import java.rmi.Naming;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 
 public class CalculatorServer {
@@ -11,7 +12,8 @@ public class CalculatorServer {
             Calculator stub = (Calculator) UnicastRemoteObject.exportObject(implementation, 0);
 
             // bind stub in registry
-            Naming.rebind("calculator", stub);
+            Registry reg = LocateRegistry.getRegistry();
+            reg.rebind("calculator", stub);
 
             System.out.println("Stub bound! Server is ready.");
         } catch (Exception e) {

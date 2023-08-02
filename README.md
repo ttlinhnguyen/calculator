@@ -1,28 +1,27 @@
 # Assignment 1 - Intro Java RMI
-## Quick install
+## I. Quick install
 Run this command on the terminal:
 ```
 make all
 ```
-This should run a server and creates some testing clients.
-## Installing in details
-Run this command on the terminal:
+It will run 4 following commands:
 ```
-make build
+make build          // compile files and run RMIRegistry
+make server         // run server
+make test           // run test cases for a single client
+make testMultiple   // run test cases for multiple clients
 ```
-This should compile all the files. Now, run the server:
+## II. Command for testing
+The 'make test' and 'make testMultiple', which interacts with Test.java, runs the following command:
 ```
-make server
+java Test path_to_testing_file
 ```
-Then, open a new terminal and create a client following this command:
+Inside the testing file, each of its line needs to follow the following format:
 ```
-java CalculatorClient <number of values> <value1 value2 ...> <operator>
-
-// example
-java Calculator 3 4 5 6 gcd
+val_1 val_2 val_3 ... val_n op expected_output
 ```
-where \<operator\> is limited to min, max, gcd, and lcm.<br>
-Or run the provided tests using this command:
+Alternatively, you can use 'make singleclients' and 'make multipleclients', which interacts directly with CalculatorClient.java.
+It won't provide an expected output and thereby won't be tested against it.
 ```
-make clients
+java CalculatorClient val_1 val_2 val_3 ... val_n op
 ```

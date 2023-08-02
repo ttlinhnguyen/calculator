@@ -1,9 +1,12 @@
 import java.util.ArrayList;
 import java.rmi.RemoteException;
-import java.rmi.Naming;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
 
 public class CalculatorClient {
-    private CalculatorClient() throws RemoteException {}
+    // private static final ThreadLocal<String> idHolder = new ThreadLocal<>();
+    private static String clientId;
+    public CalculatorClient() throws RemoteException {}
     /*
      * Parameters: host, numVals, val1, val2, ..., operator
      * Returns: print out the result of the operation
@@ -17,30 +20,40 @@ public class CalculatorClient {
             System.err.println("Invalid inputs");
         } else {
             op = args[args.length - 1];
-            int numVals = Integer.parseInt(args[0]);
-            for (int i=1; i<1+numVals; i++) {
+            for (int i=0; i<args.length-1; i++) {
                 vals.add(Integer.parseInt(args[i]));
             }
         }
-        // Runs calculator
         try {
-            // get stub via registry
-            Calculator stub = (Calculator) Naming.lookup("calculator");
+            CalculatorClient client = new CalculatorClient();
+            System.out.println(vals.toString() + " " + op + " " + client.calculate(vals, op));
+        } catch (RemoteException e) {
+            // e.printStackTrace();
+        }
+    }
+
+    public int calculate(ArrayList<Integer> vals, String op) {
+        try {
+            Registry reg = LocateRegistry.getRegistry();
+            Calculator stub = (Calculator) reg.lookup("calculator");
             
-            // pushes values into calculator
+            clientId = stub.generateClientId();
+            // push values to stack
             for (int i=0; i<vals.size(); i++) {
-                stub.pushValue(vals.get(i));
+                stub.pushValue(clientId, vals.get(i));
             }
-            // performs the operation
-            stub.pushOperation(op);
-            // gets & prints result
-            if (!stub.isEmpty()) {
-                int res = stub.delayPop(100);
-                System.out.println(res);
-            }
+    
+            stub.pushOperation(clientId, op);
+
+            // return calculation
+            if (!stub.isEmpty(clientId)) {
+                int res = stub.pop(clientId);
+                return res;
+            } else return -1;
         } catch (Exception e) {
             System.err.println("Client exception: " + e.toString());
             e.printStackTrace();
+            return -1;
         }
     }
     

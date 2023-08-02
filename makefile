@@ -9,7 +9,7 @@ server:
 	sleep 1
 
 testSingle:
-	java Test client1.txt & wait
+	java Test client1.txt
 
 testMultiple:
 	java Test client1.txt &

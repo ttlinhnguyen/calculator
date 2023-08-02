@@ -6,17 +6,14 @@ build:
 
 server:
 	java CalculatorServer &
-	sleep 1
 
 testSingle:
-	java Test client1.txt &
-	echo -n Testing a single client:
+	java Test client1.txt
 
 testMultiple:
 	java Test client1.txt &
 	java Test client2.txt &
-	java Test client3.txt &
-	echo -n Testing multiple clients:
+	java Test client3.txt
 
 
 singleclients:

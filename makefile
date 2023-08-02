@@ -6,6 +6,7 @@ build:
 
 server:
 	java CalculatorServer &
+	sleep 1
 
 testSingle:
 	java Test client1.txt

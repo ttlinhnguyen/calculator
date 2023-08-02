@@ -9,12 +9,13 @@ server:
 	sleep 1
 
 testSingle:
-	java Test client1.txt
+	java Test client1.txt & wait
 
 testMultiple:
 	java Test client1.txt &
 	java Test client2.txt &
-	java Test client3.txt
+	java Test client3.txt &
+	sleep 1
 
 
 singleclients:

@@ -30,9 +30,8 @@ public class Test {
 
                 // calculation
                 int actualOutput = client.calculate(vals, op);
-                printTest += "\nClient: " + args[0] + "\n";
-                printTest += "Inputs: " + vals.toString() + "\n";
-                printTest += "Operator: " + op + "\n";
+                printTest += "\n" + args[0] + "\n";
+                printTest += vals.toString() + " " + op + "\n";
                 printTest += "Expected: " + expectedOutput + "\n";
                 printTest += "Actual: " + actualOutput + "\n";
                 if (actualOutput == expectedOutput) printTest += "PASSED!\n";

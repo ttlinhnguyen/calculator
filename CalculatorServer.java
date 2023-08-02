@@ -4,7 +4,18 @@ import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 
 public class CalculatorServer {
+    /**
+     * Creates a server.
+     * 
+     * @throws RemoteException
+     */
     public CalculatorServer() throws RemoteException {}
+    
+    /**
+     * Get the implementation and bind it to RMIRegistry.
+     * 
+     * @param args
+     */
     public static void main(String args[]) {
         try {
             // create a stub
